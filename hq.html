@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Game ❤️</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 35px;
+    border-radius: 20px;
+    text-align: center;
+    width: 320px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+p {
+    color: #444;
+    font-size: 18px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 8px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.option {
+    background: #ffe0e9;
+}
+
+.option:hover {
+    background: #ff4d6d;
+    color: white;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#yes:hover {
+    transform: scale(1.1);
+}
+
+#no {
+    background: #ddd;
+    position: absolute;
+}
+
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: float 5s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+    <h1>Hey Love ❤️</h1>
+    <p id="question">Ready for a tiny game? 😋</p>
+    <div id="options">
+        <button onclick="startGame()">Start 🎮</button>
+    </div>
+</div>
+
+<script>
+const questions = [
+    {
+        q: "Who loves the other more? 😌",
+        options: ["You ❤️", "Me 💕"],
+    },
+    {
+        q: "Our perfect date is?",
+        options: ["Long drive 🚗", "Food + cuddles 🍕🤗"],
+    },
+    {
+        q: "What do I miss the most?",
+        options: ["Your smile 😊", "Everything about you 🥺"],
+    }
+];
+
+let index = 0;
+
+function startGame() {
+    showQuestion();
+}
+
+function showQuestion() {
+    const q = questions[index];
+    document.getElementById("question").innerText = q.q;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+
+    q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.innerText = opt;
+        btn.onclick = nextQuestion;
+        optionsDiv.appendChild(btn);
+    });
+}
+
+function nextQuestion() {
+    index++;
+    if (index < questions.length) {
+        showQuestion();
+    } else {
+        showProposal();
+    }
+}
+
+function showProposal() {
+    document.getElementById("card").innerHTML = `
+        <h1>One last question… 💕</h1>
+        <p>Will you be my Valentine? ❤️</p>
+        <button id="yes">Yes 💖</button>
+        <button id="no">No 🙈</button>
+    `;
+
+    document.getElementById("yes").onclick = () => {
+        document.getElementById("card").innerHTML =
+        "<h1>Yayyy 🥰❤️</h1><p>I love you my love 💘</p>";
+    };
+
+    const noBtn = document.getElementById("no");
+    noBtn.onmouseover = () => {
+        noBtn.style.left = Math.random() * 80 + "vw";
+        noBtn.style.top = Math.random() * 80 + "vh";
+    };
+}
+
+// floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
